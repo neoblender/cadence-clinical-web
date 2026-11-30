@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Platform & Tools · Cadence Clinical — Podium Activate</title>
+  <meta name="description" content="Explore Podium Activate by Cadence Clinical: AI-powered clinical Study Start-Up, CRO tracker auditing, predictive site activation, and LPI impact intelligence." />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon-64.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Sticky Glass Header -->
+  <header class="cc-nav">
+    <div class="cc-nav-inner">
+      <a href="index.html" class="cc-brand-link" aria-label="Cadence Clinical Home">
+        <img src="assets/cadence-logo-dark.svg" alt="Cadence Clinical" class="cc-brand-logo" />
+      </a>
+
+      <button type="button" class="cc-mobile-menu-btn" id="ccMobileMenuBtn" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+
+      <nav class="cc-nav-links" id="ccNavLinks" aria-label="Primary navigation">
+        <a href="index.html" class="cc-nav-link">Home</a>
+        <a href="index.html#approach" class="cc-nav-link">Our Approach</a>
+        <a href="platform.html" class="cc-nav-link active">Platform</a>
+        <div class="cc-nav-actions">
+          <button type="button" class="cc-btn cc-btn-glass cc-btn-sm" data-open-demo="Podium Activate">Request a Demo</button>
+          <a href="https://sitepulse-ssu.netlify.app" data-podium-login class="cc-btn cc-btn-primary cc-btn-sm">Sign In →</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Platform Page Header with Ambient Interactive Particle Field -->
+  <section class="cc-page-hero">
+    <canvas id="cadenceParticles" class="cc-particle-canvas" aria-hidden="true"></canvas>
+    <div class="cc-hero-vignette" aria-hidden="true"></div>
+
+    <div class="cc-container" style="position:relative;z-index:3;text-align:center;max-width:780px">
+      <div class="cc-eyebrow">
+        <span class="cc-eyebrow-dot"></span>
+        <span>Cadence Clinical Suite</span>
+      </div>
+      <h1 class="cc-hero-title" style="font-size:clamp(34px,5vw,54px)">
+        Focused tools built for <span class="cc-gradient-text">clinical velocity</span>.
+      </h1>
+      <p class="cc-hero-lead" style="margin-bottom:0">
+        Rather than bolting everything into a slow, complex monolith, Cadence Clinical builds focused, specialized applications—each targeting a high-leverage bottleneck on the path to approval.
+      </p>
+    </div>
+  </section>
+
+  <!-- Featured Live Tool: Podium Activate -->
+  <section class="cc-section">
+    <div class="cc-container">
+      <article class="cc-product-showcase reveal" id="podium-activate">
+        <div class="cc-product-top">
+          <div>
+            <div class="cc-live-pill">
+              <span class="cc-live-dot"></span>
+              <span>Live Application</span>
+            </div>
+            <h2 class="cc-product-name">Podium Activate</h2>
+            <p class="cc-product-tagline">Study Start-Up &amp; Site Activation Intelligence</p>
+            <p class="cc-product-desc">
+              Study start-up is where clinical development timelines slip first—hidden inside overwritten CRO spreadsheets, optimistic target dates, and disconnected regional updates. <strong>Podium Activate</strong> turns raw CRO/CTMS trackers into real-time activation clarity, predictive readiness curves, and immediate critical-path action.
+            </p>
+            <div class="cc-product-actions">
+              <a href="https://sitepulse-ssu.netlify.app" data-podium-login class="cc-btn cc-btn-mint cc-btn-lg">Log In to Podium Activate →</a>
+              <button type="button" class="cc-btn cc-btn-glass cc-btn-lg" data-open-demo="Podium Activate">Request a Demo</button>
+            </div>
+          </div>
+
+          <!-- Crisp Executive UI Preview Graphic -->
+          <div class="cc-ui-preview" aria-label="Podium Activate Live Forecast Preview">
+            <div class="cc-ui-bar">
+              <div class="cc-ui-dots"><span></span><span></span><span></span></div>
+              <span style="font-weight:700;color:#CBD5E1">Podium Activate · Global Phase III</span>
+              <span style="color:#7FE7D0;font-weight:700">● Live</span>
+            </div>
+
+            <div class="cc-ui-kpis">
+              <div class="cc-ui-kpi">
+                <div class="cc-ui-kpi-label">Activated</div>
+                <div class="cc-ui-kpi-val mint">42 / 60</div>
+              </div>
+              <div class="cc-ui-kpi">
+                <div class="cc-ui-kpi-label">On-Time Rate</div>
+                <div class="cc-ui-kpi-val sky">84%</div>
+              </div>
+              <div class="cc-ui-kpi">
+                <div class="cc-ui-kpi-label">LPI Impact</div>
+                <div class="cc-ui-kpi-val" style="color:#34d399">-3.8 wks</div>
+              </div>
+            </div>
+
+            <div class="cc-ui-curve-box">
+              <div class="cc-ui-curve-head">
+                <span>Cumulative Activation S-Curve</span>
+                <span style="color:#7FE7D0">Baseline vs. Podium Predicted</span>
+              </div>
+              <svg viewBox="0 0 360 118" width="100%" height="118" fill="none" aria-hidden="true">
+                <line x1="12" y1="98" x2="348" y2="98" stroke="rgba(148,163,184,0.18)" stroke-width="1"/>
+                <line x1="12" y1="58" x2="348" y2="58" stroke="rgba(148,163,184,0.10)" stroke-dasharray="3 3" stroke-width="1"/>
+                <line x1="12" y1="20" x2="348" y2="20" stroke="rgba(148,163,184,0.10)" stroke-dasharray="3 3" stroke-width="1"/>
+                <!-- Baseline curve -->
+                <path d="M16 96 C 95 92, 160 64, 344 22" stroke="rgba(148,163,184,0.45)" stroke-width="2" stroke-dasharray="5 4"/>
+                <!-- Predictive curve -->
+                <path d="M16 96 C 105 94, 175 56, 344 16" stroke="#5BB8F5" stroke-width="2.4" stroke-dasharray="3 3"/>
+                <!-- Actual curve -->
+                <path d="M16 96 C 85 92, 145 68, 224 44" stroke="#7FE7D0" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="224" cy="44" r="4.5" fill="#7FE7D0"/>
+              </svg>
+              <div style="display:flex;justify-content:space-between;font-size:11px;color:#94A3B8;margin-top:4px">
+                <span>● Actual Activations</span>
+                <span style="color:#5BB8F5">--- Podium Predictive</span>
+                <span>--- Baseline Plan</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- How Podium Activate Works -->
+        <div class="cc-how-header">How Podium Activate Works</div>
+        <div class="cc-steps-grid">
+          <div class="cc-step-card">
+            <div class="cc-step-badge">1</div>
+            <h3 class="cc-step-title">Ingest &amp; Audit Any CRO Excel / CTMS Export</h3>
+            <p class="cc-step-text">
+              Drop in weekly <code>.xlsx</code> or CSV trackers directly from your CRO. AI maps columns automatically, detects template drift, preserves original baseline dates, and flags anomalies or regressions for human approval before updating live data.
+            </p>
+          </div>
+
+          <div class="cc-step-card">
+            <div class="cc-step-badge">2</div>
+            <h3 class="cc-step-title">Predict True Activation &amp; LPI Impact</h3>
+            <p class="cc-step-text">
+              Go beyond optimistic "phantom" target dates. Podium Activate evaluates country-specific regulatory, EC/IRB, contracting, and greenlight velocity to model realistic activation dates and quantify real-time impact on Last Patient In (LPI).
+            </p>
+          </div>
+
+          <div class="cc-step-card">
+            <div class="cc-step-badge">3</div>
+            <h3 class="cc-step-title">Drive Critical-Path Action &amp; Governance</h3>
+            <p class="cc-step-text">
+              Pinpoint the exact items gating each site, enforce GCP exception sign-offs when activating with open items, route <code>@mention</code> alerts via Email, Slack, and MS Teams, and isolate study access strictly by sponsor.
+            </p>
+          </div>
+
+          <div class="cc-step-card">
+            <div class="cc-step-badge">4</div>
+            <h3 class="cc-step-title">Ask AI Anywhere — Desktop or Mobile</h3>
+            <p class="cc-step-text">
+              Query your live studies in plain English with our built-in Claude Opus 5.5 analyst—drafting sponsor updates, comparing country delays, or checking real-time activation progress from the dedicated mobile dashboard app.
+            </p>
+          </div>
+        </div>
+
+        <!-- Bottom Action Strip inside Card -->
+        <div style="margin-top:32px;padding-top:26px;border-top:1px solid var(--border-subtle);display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap">
+          <div style="font-size:15px;color:var(--text-secondary)">
+            Already have an account or ready to see Podium Activate on your own study tracker?
+          </div>
+          <div style="display:flex;gap:12px;flex-wrap:wrap">
+            <a href="https://sitepulse-ssu.netlify.app" data-podium-login class="cc-btn cc-btn-primary">Log In →</a>
+            <button type="button" class="cc-btn cc-btn-glass" data-open-demo="Podium Activate">Request a Demo</button>
+          </div>
+        </div>
+      </article>
+
+      <!-- Simple, Focused Note on Future Suite Tools -->
+      <div class="cc-roadmap-note reveal">
+        <div>
+          <div class="cc-section-kicker" style="margin-bottom:4px">Suite Roadmap</div>
+          <div style="font-size:18px;font-weight:700;color:#ffffff;margin-bottom:4px">Additional Cadence Clinical tools are in development.</div>
+          <div style="font-size:14.5px;color:var(--text-muted);max-width:660px">
+            We are building a connected suite of focused clinical operations applications—each simple to adopt on its own and designed to work seamlessly together to compress development timelines.
+          </div>
+        </div>
+        <button type="button" class="cc-btn cc-btn-glass" data-open-demo="Cadence Clinical Suite Updates">Connect With Our Team →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="cc-footer">
+    <div class="cc-footer-inner">
+      <a href="index.html" class="cc-brand-link">
+        <img src="assets/cadence-logo-dark.svg" alt="Cadence Clinical" style="height:30px;width:auto" />
+      </a>
+      <div class="cc-footer-links">
+        <a href="index.html">Home</a>
+        <a href="index.html#approach">Our Approach</a>
+        <a href="platform.html">Platform</a>
+        <a href="#request-demo" data-open-demo="Podium Activate">Request Demo</a>
+        <a href="https://sitepulse-ssu.netlify.app" data-podium-login>Product Sign In</a>
+      </div>
+      <div class="cc-footer-copy">© 2026 Cadence Clinical. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <!-- Request a Demo Modal -->
+  <div class="cc-modal-backdrop" id="demoModalBackdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="cc-modal">
+      <div class="cc-modal-head">
+        <div>
+          <div class="cc-section-kicker" style="margin-bottom:4px">Cadence Clinical</div>
+          <h3 style="margin:0;font-size:22px;font-weight:800;color:#ffffff">Request a Personalized Demo</h3>
+        </div>
+        <button type="button" class="cc-modal-close" data-close-demo aria-label="Close">✕</button>
+      </div>
+
+      <form name="demo-request" id="demoRequestForm" class="cc-form" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+        <input type="hidden" name="form-name" value="demo-request" />
+        <input type="hidden" name="subject" value="New Demo Request — Cadence Clinical (%{submissionId})" />
+        <input type="hidden" name="product" id="demoProductField" value="Podium Activate" />
+        <p style="display:none">
+          <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+        </p>
+
+        <div class="cc-form-row">
+          <div class="cc-field">
+            <label for="demoNameInput">Full Name *</label>
+            <input type="text" id="demoNameInput" name="name" required placeholder="Jane Doe" />
+          </div>
+          <div class="cc-field">
+            <label for="demoEmailInput">Work Email *</label>
+            <input type="email" id="demoEmailInput" name="email" required placeholder="jane@biotech.com" />
+          </div>
+        </div>
+
+        <div class="cc-form-row">
+          <div class="cc-field">
+            <label for="demoOrgInput">Company / Sponsor *</label>
+            <input type="text" id="demoOrgInput" name="organization" required placeholder="Organization name" />
+          </div>
+          <div class="cc-field">
+            <label for="demoRoleInput">Role</label>
+            <input type="text" id="demoRoleInput" name="role" placeholder="VP Clinical Operations" />
+          </div>
+        </div>
+
+        <div class="cc-field">
+          <label for="demoNotesInput">What upcoming studies or bottlenecks are you focused on?</label>
+          <textarea id="demoNotesInput" name="message" rows="3" placeholder="e.g., Global Phase II/III study start-up visibility across 60 sites..."></textarea>
+        </div>
+
+        <button type="submit" class="cc-btn cc-btn-mint" style="width:100%;padding:13px">Submit Demo Request →</button>
+      </form>
+
+      <div class="cc-demo-success" id="demoSuccessState">
+        <div style="font-size:38px;margin-bottom:8px">✓</div>
+        <h4 style="margin:0 0 8px;font-size:20px;color:#ffffff">Thank you—we'll be in touch shortly.</h4>
+        <p style="margin:0 0 20px;font-size:14.5px;color:var(--text-muted)">
+          Our team has received your request and will reach out to schedule a live walkthrough of <strong>Podium Activate</strong>.
+        </p>
+        <button type="button" class="cc-btn cc-btn-glass" data-close-demo>Close Window</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/particles.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>
