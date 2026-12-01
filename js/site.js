@@ -1,16 +1,11 @@
 // ============================================================================
-// Cadence Clinical — Navigation, App Links, Scroll Reveal & Demo Request Modal
+// Cadence Clinical — Sign In Handoff, Request Access Modal & Navigation
 // ============================================================================
 
 (function () {
-  // Single source of truth for live Podium Activate login URL.
+  // Single source of truth for live Podium Activate backend & app URL.
   // Update to "https://activate.cadenceclinical.com" once subdomain DNS is mapped!
   const PODIUM_ACTIVATE_URL = 'https://sitepulse-ssu.netlify.app';
-
-  // Wire all Podium Activate login links
-  document.querySelectorAll('[data-podium-login]').forEach((el) => {
-    el.setAttribute('href', PODIUM_ACTIVATE_URL);
-  });
 
   // Mobile nav drawer toggle
   const menuBtn = document.getElementById('ccMobileMenuBtn');
@@ -46,58 +41,159 @@
     document.querySelectorAll('.reveal').forEach((el) => el.classList.add('visible'));
   }
 
-  // Request a Demo Modal controller
-  const modalBackdrop = document.getElementById('demoModalBackdrop');
-  const demoForm = document.getElementById('demoRequestForm');
-  const demoSuccess = document.getElementById('demoSuccessState');
-  const demoProductInput = document.getElementById('demoProductField');
+  // ---------------- Unified Sign In & Request Access Modal ----------------
 
-  function openDemoModal(productName) {
+  const modalBackdrop = document.getElementById('authModalBackdrop');
+  const signInPanel = document.getElementById('signInPanel');
+  const accessPanel = document.getElementById('requestAccessPanel');
+  const signInForm = document.getElementById('signInForm');
+  const signInEmailInput = document.getElementById('signInEmailInput');
+  const signInPwInput = document.getElementById('signInPasswordInput');
+  const signInErrorBox = document.getElementById('signInErrorBox');
+  const signInErrorText = document.getElementById('signInErrorText');
+
+  const accessForm = document.getElementById('accessRequestForm');
+  const accessSuccess = document.getElementById('accessSuccessState');
+  const accessEmailInput = document.getElementById('accessEmailInput');
+  const accessNameInput = document.getElementById('accessNameInput');
+  const accessProductField = document.getElementById('accessProductField');
+
+  function openSignInModal() {
     if (!modalBackdrop) return;
-    if (demoProductInput && productName) {
-      demoProductInput.value = productName;
-    }
-    if (demoForm) demoForm.style.display = 'flex';
-    if (demoSuccess) demoSuccess.style.display = 'none';
+    if (navLinks) navLinks.classList.remove('open');
+    if (signInPanel) signInPanel.style.display = 'block';
+    if (accessPanel) accessPanel.style.display = 'none';
+    if (signInErrorBox) signInErrorBox.style.display = 'none';
     modalBackdrop.classList.add('open');
     modalBackdrop.setAttribute('aria-hidden', 'false');
     setTimeout(() => {
-      document.getElementById('demoNameInput')?.focus();
+      signInEmailInput?.focus();
     }, 80);
   }
 
-  function closeDemoModal() {
+  function openAccessModal(productName, prefillEmail) {
+    if (!modalBackdrop) return;
+    if (navLinks) navLinks.classList.remove('open');
+    if (accessProductField && productName) {
+      accessProductField.value = productName;
+    }
+    if (prefillEmail && accessEmailInput && !accessEmailInput.value) {
+      accessEmailInput.value = prefillEmail;
+    }
+    if (signInPanel) signInPanel.style.display = 'none';
+    if (accessPanel) accessPanel.style.display = 'block';
+    if (accessForm) accessForm.style.display = 'flex';
+    if (accessSuccess) accessSuccess.style.display = 'none';
+    modalBackdrop.classList.add('open');
+    modalBackdrop.setAttribute('aria-hidden', 'false');
+    setTimeout(() => {
+      if (accessEmailInput && !accessEmailInput.value) {
+        accessEmailInput.focus();
+      } else {
+        accessNameInput?.focus();
+      }
+    }, 80);
+  }
+
+  function closeModal() {
     if (!modalBackdrop) return;
     modalBackdrop.classList.remove('open');
     modalBackdrop.setAttribute('aria-hidden', 'true');
   }
 
-  document.querySelectorAll('[data-open-demo]').forEach((btn) => {
+  document.querySelectorAll('[data-open-signin]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      if (navLinks) navLinks.classList.remove('open');
-      openDemoModal(btn.dataset.openDemo || 'Podium Activate');
+      openSignInModal();
     });
   });
 
-  document.querySelectorAll('[data-close-demo]').forEach((btn) => {
-    btn.addEventListener('click', closeDemoModal);
+  document.querySelectorAll('[data-open-access]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openAccessModal(btn.dataset.openAccess || 'Podium Activate', '');
+    });
+  });
+
+  document.querySelectorAll('[data-switch-to-access]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      const typedEmail = signInEmailInput ? signInEmailInput.value.trim() : '';
+      openAccessModal('Podium Activate', typedEmail);
+    });
+  });
+
+  document.querySelectorAll('[data-switch-to-signin]').forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (accessEmailInput && signInEmailInput && accessEmailInput.value.trim() && !signInEmailInput.value) {
+        signInEmailInput.value = accessEmailInput.value.trim();
+      }
+      openSignInModal();
+    });
+  });
+
+  document.querySelectorAll('[data-close-modal]').forEach((btn) => {
+    btn.addEventListener('click', closeModal);
   });
 
   modalBackdrop?.addEventListener('click', (e) => {
-    if (e.target === modalBackdrop) closeDemoModal();
+    if (e.target === modalBackdrop) closeModal();
   });
 
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') closeDemoModal();
+    if (e.key === 'Escape') closeModal();
   });
 
-  // Handle Netlify Forms AJAX submission cleanly
-  if (demoForm) {
-    demoForm.addEventListener('submit', async (e) => {
+  // Handle Direct Sign In -> Single-Use Handoff Redirect into Podium Activate
+  if (signInForm) {
+    signInForm.addEventListener('submit', async (e) => {
       e.preventDefault();
-      const submitBtn = demoForm.querySelector('button[type="submit"]');
-      const origText = submitBtn ? submitBtn.textContent : 'Request Demo';
+      const email = (signInEmailInput?.value || '').trim();
+      const password = signInPwInput?.value || '';
+      if (!email || !password) return;
+
+      const submitBtn = signInForm.querySelector('button[type="submit"]');
+      const origLabel = submitBtn ? submitBtn.textContent : 'Sign In →';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Verifying credentials...';
+      }
+      if (signInErrorBox) signInErrorBox.style.display = 'none';
+
+      try {
+        const resp = await fetch(`${PODIUM_ACTIVATE_URL}/api/auth/login`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email, password, issueHandoff: true })
+        });
+        const data = await resp.json().catch(() => ({}));
+        if (!resp.ok || !data.handoffToken) {
+          throw new Error(data.error || 'We could not find an active account with those credentials.');
+        }
+
+        // Redirect cleanly with single-use 90s handoff token
+        if (submitBtn) submitBtn.textContent = 'Launching Podium Activate...';
+        window.location.href = `${PODIUM_ACTIVATE_URL}/?handoff=${encodeURIComponent(data.handoffToken)}`;
+      } catch (err) {
+        if (signInErrorText) {
+          signInErrorText.textContent = err.message || 'Invalid email or password.';
+        }
+        if (signInErrorBox) signInErrorBox.style.display = 'block';
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.textContent = origLabel;
+        }
+      }
+    });
+  }
+
+  // Handle Netlify Forms AJAX submission for Request Access
+  if (accessForm) {
+    accessForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const submitBtn = accessForm.querySelector('button[type="submit"]');
+      const origText = submitBtn ? submitBtn.textContent : 'Submit Access Request →';
       if (submitBtn) {
         submitBtn.disabled = true;
         submitBtn.textContent = 'Submitting...';
@@ -105,9 +201,9 @@
 
       try {
         if (window.location.protocol !== 'file:') {
-          const formData = new FormData(demoForm);
+          const formData = new FormData(accessForm);
           if (!formData.get('form-name')) {
-            formData.set('form-name', demoForm.getAttribute('name') || 'demo-request');
+            formData.set('form-name', accessForm.getAttribute('name') || 'access-request');
           }
           await fetch('/', {
             method: 'POST',
@@ -115,13 +211,12 @@
             body: new URLSearchParams(formData).toString()
           });
         }
-        demoForm.reset();
-        demoForm.style.display = 'none';
-        if (demoSuccess) demoSuccess.style.display = 'block';
+        accessForm.reset();
+        accessForm.style.display = 'none';
+        if (accessSuccess) accessSuccess.style.display = 'block';
       } catch (err) {
-        // Still confirm cleanly if previewing locally without Netlify runtime
-        demoForm.style.display = 'none';
-        if (demoSuccess) demoSuccess.style.display = 'block';
+        accessForm.style.display = 'none';
+        if (accessSuccess) accessSuccess.style.display = 'block';
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
@@ -131,8 +226,10 @@
     });
   }
 
-  // Auto-open demo modal if URL hash is #request-demo
-  if (window.location.hash === '#request-demo') {
-    openDemoModal('Podium Activate');
+  // Deep-link hash support (#sign-in or #request-access)
+  if (window.location.hash === '#sign-in') {
+    openSignInModal();
+  } else if (window.location.hash === '#request-access' || window.location.hash === '#request-demo') {
+    openAccessModal('Podium Activate', '');
   }
 })();

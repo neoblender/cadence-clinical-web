@@ -13,7 +13,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="styles.css?v=2" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Sticky Glass Header -->
@@ -29,8 +29,8 @@
         <a href="index.html#approach" class="cc-nav-link">Our Approach</a>
         <a href="platform.html" class="cc-nav-link">Platform</a>
         <div class="cc-nav-actions">
-          <button type="button" class="cc-btn cc-btn-glass cc-btn-sm" data-open-demo="Podium Activate">Request a Demo</button>
-          <a href="https://sitepulse-ssu.netlify.app" data-podium-login class="cc-btn cc-btn-primary cc-btn-sm">Sign In →</a>
+          <button type="button" class="cc-btn cc-btn-glass cc-btn-sm" data-open-access="Podium Activate">Request Access</button>
+          <button type="button" class="cc-btn cc-btn-primary cc-btn-sm" data-open-signin>Sign In →</button>
         </div>
       </nav>
     </div>
@@ -57,7 +57,7 @@
 
       <div class="cc-hero-cta">
         <a href="platform.html" class="cc-btn cc-btn-mint cc-btn-lg">Explore Our Tools →</a>
-        <button type="button" class="cc-btn cc-btn-glass cc-btn-lg" data-open-demo="Cadence Clinical Platform">Request a Demo</button>
+        <button type="button" class="cc-btn cc-btn-glass cc-btn-lg" data-open-access="Podium Activate">Request Access</button>
       </div>
     </div>
   </section>
@@ -131,74 +131,143 @@
       <div class="cc-footer-links">
         <a href="index.html#approach">Our Approach</a>
         <a href="platform.html">Platform</a>
-        <a href="#request-demo" data-open-demo="Podium Activate">Request Demo</a>
-        <a href="https://sitepulse-ssu.netlify.app" data-podium-login>Product Sign In</a>
+        <a href="#request-access" data-open-access="Podium Activate">Request Access</a>
+        <a href="#sign-in" data-open-signin>Product Sign In</a>
       </div>
       <div class="cc-footer-copy">© 2026 Cadence Clinical. All rights reserved.</div>
     </div>
   </footer>
 
-  <!-- Request a Demo Modal (Static Netlify Form for automatic detection) -->
-  <div class="cc-modal-backdrop" id="demoModalBackdrop" aria-hidden="true" role="dialog" aria-modal="true">
+  <!-- Unified Sign In & Request Access Modal -->
+  <div class="cc-modal-backdrop" id="authModalBackdrop" aria-hidden="true" role="dialog" aria-modal="true">
     <div class="cc-modal">
-      <div class="cc-modal-head">
-        <div>
-          <div class="cc-section-kicker" style="margin-bottom:4px">Cadence Clinical</div>
-          <h3 style="margin:0;font-size:22px;font-weight:800;color:#ffffff">Request a Personalized Demo</h3>
+      <!-- PANEL 1: SIGN IN -->
+      <div id="signInPanel">
+        <div class="cc-modal-head">
+          <div>
+            <div class="cc-section-kicker" style="margin-bottom:4px">Cadence Clinical</div>
+            <h3 style="margin:0;font-size:22px;font-weight:800;color:#ffffff">Sign In to Podium Activate</h3>
+          </div>
+          <button type="button" class="cc-modal-close" data-close-modal aria-label="Close">✕</button>
         </div>
-        <button type="button" class="cc-modal-close" data-close-demo aria-label="Close">✕</button>
+
+        <p class="cc-modal-sub">
+          Enter your authorized email and password to launch your study workspace.
+        </p>
+
+        <form id="signInForm" class="cc-form">
+          <div class="cc-login-error" id="signInErrorBox">
+            <div id="signInErrorText">Invalid email or password.</div>
+            <button type="button" class="cc-login-error-cta" data-switch-to-access>
+              Don't have credentials yet? Request Access →
+            </button>
+          </div>
+
+          <div class="cc-field">
+            <label for="signInEmailInput">Email Address</label>
+            <input type="email" id="signInEmailInput" required autocomplete="email" placeholder="name@organization.com" />
+          </div>
+
+          <div class="cc-field">
+            <label for="signInPasswordInput">Password</label>
+            <input type="password" id="signInPasswordInput" required autocomplete="current-password" placeholder="••••••••" />
+          </div>
+
+          <button type="submit" class="cc-btn cc-btn-primary" style="width:100%;padding:13px;margin-top:4px">
+            Sign In →
+          </button>
+        </form>
+
+        <div class="cc-modal-switch">
+          Don't have an account?
+          <button type="button" class="cc-link-btn" data-switch-to-access>Request Access →</button>
+        </div>
       </div>
 
-      <form name="demo-request" id="demoRequestForm" class="cc-form" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-        <input type="hidden" name="form-name" value="demo-request" />
-        <input type="hidden" name="subject" value="New Demo Request — Cadence Clinical (%{submissionId})" />
-        <input type="hidden" name="product" id="demoProductField" value="Podium Activate" />
-        <p style="display:none">
-          <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+      <!-- PANEL 2: REQUEST ACCESS (Static Netlify Form for automatic detection) -->
+      <div id="requestAccessPanel" style="display:none">
+        <div class="cc-modal-head">
+          <div>
+            <div class="cc-section-kicker" style="margin-bottom:4px">Invitation-Only Platform</div>
+            <h3 style="margin:0;font-size:22px;font-weight:800;color:#ffffff">Request Access</h3>
+          </div>
+          <button type="button" class="cc-modal-close" data-close-modal aria-label="Close">✕</button>
+        </div>
+
+        <p class="cc-modal-sub">
+          We review every request individually to protect clinical workflows. Approved users receive a secure one-time link to set their credentials.
         </p>
 
-        <div class="cc-form-row">
+        <form name="access-request" id="accessRequestForm" class="cc-form" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="access-request" />
+          <input type="hidden" name="subject" value="New Access Request — Cadence Clinical (%{submissionId})" />
+          <input type="hidden" name="product" id="accessProductField" value="Podium Activate" />
+          <p style="display:none">
+            <label>Don't fill this out if you're human: <input name="bot-field" /></label>
+          </p>
+
           <div class="cc-field">
-            <label for="demoNameInput">Full Name *</label>
-            <input type="text" id="demoNameInput" name="name" required placeholder="Jane Doe" />
+            <label>What would you like to request?</label>
+            <div class="cc-type-toggle">
+              <label class="cc-type-option">
+                <input type="radio" name="request_type" value="Platform Credentials" checked />
+                <span class="cc-type-pill">🔑 Platform Credentials</span>
+              </label>
+              <label class="cc-type-option">
+                <input type="radio" name="request_type" value="Guided Walkthrough + Access" />
+                <span class="cc-type-pill">🧭 Walkthrough + Access</span>
+              </label>
+            </div>
           </div>
+
+          <div class="cc-form-row">
+            <div class="cc-field">
+              <label for="accessEmailInput">Email Address *</label>
+              <input type="email" id="accessEmailInput" name="email" required placeholder="name@organization.com" />
+            </div>
+            <div class="cc-field">
+              <label for="accessNameInput">Full Name *</label>
+              <input type="text" id="accessNameInput" name="name" required placeholder="Jane Doe" />
+            </div>
+          </div>
+
+          <div class="cc-form-row">
+            <div class="cc-field">
+              <label for="accessOrgInput">Company / Organization *</label>
+              <input type="text" id="accessOrgInput" name="organization" required placeholder="Sponsor or biotech name" />
+            </div>
+            <div class="cc-field">
+              <label for="accessRoleInput">Role / Title</label>
+              <input type="text" id="accessRoleInput" name="role" placeholder="VP Clinical Operations" />
+            </div>
+          </div>
+
           <div class="cc-field">
-            <label for="demoEmailInput">Work Email *</label>
-            <input type="email" id="demoEmailInput" name="email" required placeholder="jane@biotech.com" />
+            <label for="accessNotesInput">Brief Context (Optional)</label>
+            <textarea id="accessNotesInput" name="message" rows="2" placeholder="Upcoming studies, therapeutic area, or start-up challenges..."></textarea>
           </div>
+
+          <button type="submit" class="cc-btn cc-btn-mint" style="width:100%;padding:13px">Submit Access Request →</button>
+        </form>
+
+        <div class="cc-demo-success" id="accessSuccessState">
+          <div style="font-size:38px;margin-bottom:8px;color:var(--mint)">✓</div>
+          <h4 style="margin:0 0 8px;font-size:20px;color:#ffffff">Access request received.</h4>
+          <p style="margin:0 0 20px;font-size:14.5px;color:var(--text-muted)">
+            Thank you—our team reviews each request individually. Once approved, you'll receive a secure invitation email to create your <strong>Podium Activate</strong> credentials.
+          </p>
+          <button type="button" class="cc-btn cc-btn-glass" data-close-modal>Close Window</button>
         </div>
 
-        <div class="cc-form-row">
-          <div class="cc-field">
-            <label for="demoOrgInput">Company / Sponsor *</label>
-            <input type="text" id="demoOrgInput" name="organization" required placeholder="Organization name" />
-          </div>
-          <div class="cc-field">
-            <label for="demoRoleInput">Role</label>
-            <input type="text" id="demoRoleInput" name="role" placeholder="VP Clinical Operations" />
-          </div>
+        <div class="cc-modal-switch">
+          Already have credentials?
+          <button type="button" class="cc-link-btn" data-switch-to-signin>Sign In →</button>
         </div>
-
-        <div class="cc-field">
-          <label for="demoNotesInput">What upcoming studies or bottlenecks are you focused on?</label>
-          <textarea id="demoNotesInput" name="message" rows="3" placeholder="e.g., Global Phase II/III study start-up visibility across 60 sites..."></textarea>
-        </div>
-
-        <button type="submit" class="cc-btn cc-btn-mint" style="width:100%;padding:13px">Submit Demo Request →</button>
-      </form>
-
-      <div class="cc-demo-success" id="demoSuccessState">
-        <div style="font-size:38px;margin-bottom:8px">✓</div>
-        <h4 style="margin:0 0 8px;font-size:20px;color:#ffffff">Thank you—we'll be in touch shortly.</h4>
-        <p style="margin:0 0 20px;font-size:14.5px;color:var(--text-muted)">
-          Our team has received your request and will reach out to schedule a live walkthrough of <strong>Podium Activate</strong>.
-        </p>
-        <button type="button" class="cc-btn cc-btn-glass" data-close-demo>Close Window</button>
       </div>
     </div>
   </div>
 
-  <script src="js/particles.js"></script>
-  <script src="js/site.js"></script>
+  <script src="js/particles.js?v=3"></script>
+  <script src="js/site.js?v=3"></script>
 </body>
 </html>
