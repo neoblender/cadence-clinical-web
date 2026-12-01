@@ -3,9 +3,9 @@
 // ============================================================================
 
 (function () {
-  // Single source of truth for live Podium Activate backend & app URL.
-  // Update to "https://activate.cadenceclinical.com" once subdomain DNS is mapped!
+  // Single source of truth for live Cadence Clinical Suite app URLs.
   const PODIUM_ACTIVATE_URL = 'https://sitepulse-ssu.netlify.app';
+  const PODIUM_PROTOCOL_URL = 'https://podium-protocol.netlify.app';
 
   // Mobile nav drawer toggle
   const menuBtn = document.getElementById('ccMobileMenuBtn');
@@ -58,9 +58,13 @@
   const accessNameInput = document.getElementById('accessNameInput');
   const accessProductField = document.getElementById('accessProductField');
 
-  function openSignInModal() {
+  function openSignInModal(targetApp) {
     if (!modalBackdrop) return;
     if (navLinks) navLinks.classList.remove('open');
+    if (targetApp === 'protocol' || targetApp === 'activate') {
+      const r = signInForm?.querySelector(`input[name="signin_app"][value="${targetApp}"]`);
+      if (r) r.checked = true;
+    }
     if (signInPanel) signInPanel.style.display = 'block';
     if (accessPanel) accessPanel.style.display = 'none';
     if (signInErrorBox) signInErrorBox.style.display = 'none';
@@ -104,7 +108,7 @@
   document.querySelectorAll('[data-open-signin]').forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      openSignInModal();
+      openSignInModal(btn.dataset.openSignin || '');
     });
   });
 
@@ -161,20 +165,24 @@
       }
       if (signInErrorBox) signInErrorBox.style.display = 'none';
 
+      const selectedApp = signInForm.querySelector('input[name="signin_app"]:checked')?.value || 'activate';
+      const targetBaseUrl = selectedApp === 'protocol' ? PODIUM_PROTOCOL_URL : PODIUM_ACTIVATE_URL;
+      const targetName = selectedApp === 'protocol' ? 'Podium Protocol' : 'Podium Activate';
+
       try {
-        const resp = await fetch(`${PODIUM_ACTIVATE_URL}/api/auth/login`, {
+        const resp = await fetch(`${targetBaseUrl}/api/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ email, password, issueHandoff: true })
         });
         const data = await resp.json().catch(() => ({}));
         if (!resp.ok || !data.handoffToken) {
-          throw new Error(data.error || 'We could not find an active account with those credentials.');
+          throw new Error(data.error || `We could not find an active ${targetName} account with those credentials.`);
         }
 
         // Redirect cleanly with single-use 90s handoff token
-        if (submitBtn) submitBtn.textContent = 'Launching Podium Activate...';
-        window.location.href = `${PODIUM_ACTIVATE_URL}/?handoff=${encodeURIComponent(data.handoffToken)}`;
+        if (submitBtn) submitBtn.textContent = `Launching ${targetName}...`;
+        window.location.href = `${targetBaseUrl}/?handoff=${encodeURIComponent(data.handoffToken)}`;
       } catch (err) {
         if (signInErrorText) {
           signInErrorText.textContent = err.message || 'Invalid email or password.';

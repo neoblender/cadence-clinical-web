@@ -110,9 +110,9 @@
             <span class="cc-live-dot"></span>
             <span>Live Platform</span>
           </div>
-          <h2 class="cc-section-title" style="margin-bottom:10px">See how our tools accelerate execution.</h2>
+          <h2 class="cc-section-title" style="margin-bottom:10px">Modular tools. Connected from protocol to activation.</h2>
           <p class="cc-section-sub">
-            Discover <strong>Podium Activate</strong>—our AI-powered Study Start-Up &amp; Site Activation Intelligence platform—and see how teams turn messy CRO trackers into predictable site activations.
+            Discover <strong>Podium Protocol</strong> and <strong>Podium Activate</strong>—focused AI applications that pressure-test study design, force rapid comment adjudication, and flow locked Study Blueprints straight into predictable site activation.
           </p>
         </div>
         <div style="display:flex;gap:12px;flex-wrap:wrap;flex-shrink:0">
@@ -145,17 +145,30 @@
       <div id="signInPanel">
         <div class="cc-modal-head">
           <div>
-            <div class="cc-section-kicker" style="margin-bottom:4px">Cadence Clinical</div>
-            <h3 style="margin:0;font-size:22px;font-weight:800;color:#ffffff">Sign In to Podium Activate</h3>
+            <div class="cc-section-kicker" style="margin-bottom:4px">Cadence Clinical Suite</div>
+            <h3 id="signInModalTitle" style="margin:0;font-size:22px;font-weight:800;color:#ffffff">Sign In to Workspace</h3>
           </div>
           <button type="button" class="cc-modal-close" data-close-modal aria-label="Close">✕</button>
         </div>
 
         <p class="cc-modal-sub">
-          Enter your authorized email and password to launch your study workspace.
+          Choose your application and enter your authorized credentials.
         </p>
 
         <form id="signInForm" class="cc-form">
+          <div class="cc-field">
+            <label>Application</label>
+            <div class="cc-type-toggle">
+              <label class="cc-type-option">
+                <input type="radio" name="signin_app" value="activate" checked />
+                <span class="cc-type-pill">🚀 Podium Activate</span>
+              </label>
+              <label class="cc-type-option">
+                <input type="radio" name="signin_app" value="protocol" />
+                <span class="cc-type-pill">🔬 Podium Protocol</span>
+              </label>
+            </div>
+          </div>
           <div class="cc-login-error" id="signInErrorBox">
             <div id="signInErrorText">Invalid email or password.</div>
             <button type="button" class="cc-login-error-cta" data-switch-to-access>
