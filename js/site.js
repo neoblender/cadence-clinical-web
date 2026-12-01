@@ -4,7 +4,7 @@
 
 (function () {
   // Single source of truth for live Cadence Clinical Suite app URLs.
-  const CADENCE_ADMIN_URL = 'https://cadence-admin.netlify.app';
+  const CADENCE_ADMIN_URL = 'https://cadenceclinical-admin.netlify.app';
   const PODIUM_ACTIVATE_URL = 'https://sitepulse-ssu.netlify.app';
   const PODIUM_PROTOCOL_URL = 'https://podium-protocol.netlify.app';
 
@@ -176,7 +176,6 @@
         try {
           const ssoResp = await fetch(`${CADENCE_ADMIN_URL}/api/auth/login`, {
             method: 'POST',
-            credentials: 'include',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ email, password })
           });
@@ -186,7 +185,7 @@
             if (selectedApp === 'admin') {
               if (!ssoData.isAdmin) throw new Error('Super-Admin privileges are required to access Cadence Admin.');
               if (submitBtn) submitBtn.textContent = 'Opening Cadence Admin...';
-              window.location.href = CADENCE_ADMIN_URL;
+              window.location.href = (ssoData.launchUrls && ssoData.launchUrls.admin) || CADENCE_ADMIN_URL;
               return;
             }
             const launchLink = ssoData.launchUrls && ssoData.launchUrls[selectedApp];
