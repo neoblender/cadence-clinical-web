@@ -151,15 +151,62 @@
         </div>
       </article>
 
-      <!-- MODULAR ARCHITECTURE CONNECTOR -->
-      <div style="text-align:center;margin:0 auto 28px;max-width:740px;padding:16px 22px;border-radius:16px;background:rgba(23,147,123,0.10);border:1px solid rgba(127,231,208,0.26)" class="reveal">
-        <div style="font-size:11.5px;font-weight:800;letter-spacing:0.12em;color:#7FE7D0;text-transform:uppercase;margin-bottom:4px">
-          Modular by Design · Connected Underneath
+      <!-- CENTRAL HUB: PODIUM SOURCE (DDF / USDM REPOSITORY) -->
+      <article class="cc-product-showcase reveal" id="podium-source" style="margin-bottom:28px">
+        <div class="cc-product-top">
+          <div>
+            <div class="cc-live-pill">
+              <span class="cc-live-dot"></span>
+              <span>Central USDM / DDF Hub · Sponsor-Visible Source Vault</span>
+            </div>
+            <h2 class="cc-product-name">Podium Source</h2>
+            <p class="cc-product-tagline">TransCelerate DDF / CDISC USDM Study Definitions Repository &amp; IB Vault</p>
+            <p class="cc-product-desc">
+              Whether your protocol was authored in <strong>Podium Protocol</strong> or written in-house, <strong>Podium Source</strong> serves as your controlled vault for finalized <strong>Protocols</strong>, <strong>Amendments</strong>, and <strong>Investigator's Brochures (IBs)</strong>—digitizing them into a sponsor-visible <strong>CDISC USDM v3.0</strong> Study Repository that feeds <strong>Podium Activate</strong>, EDC/eCRF specs, SAPs, Master ICFs, and study manuals automatically.
+            </p>
+            <div class="cc-product-actions">
+              <button type="button" class="cc-btn cc-btn-mint cc-btn-lg" data-open-signin="source">Sign In to Podium Source →</button>
+              <button type="button" class="cc-btn cc-btn-glass cc-btn-lg" data-open-access="Podium Source">Request Access</button>
+            </div>
+          </div>
+
+          <div class="cc-ui-preview" aria-label="Podium Source USDM v3.0 Hub Preview">
+            <div class="cc-ui-bar">
+              <div class="cc-ui-dots"><span></span><span></span><span></span></div>
+              <span style="font-weight:700;color:#CBD5E1">Podium Source · USDM v3.0 SDR</span>
+              <span style="color:#7FE7D0;font-weight:700">● Synced</span>
+            </div>
+            <div class="cc-ui-kpis">
+              <div class="cc-ui-kpi">
+                <div class="cc-ui-kpi-label">Protocol</div>
+                <div class="cc-ui-kpi-val mint">v1.0</div>
+              </div>
+              <div class="cc-ui-kpi">
+                <div class="cc-ui-kpi-label">Active IB</div>
+                <div class="cc-ui-kpi-val sky">Ed. 4.0</div>
+              </div>
+              <div class="cc-ui-kpi">
+                <div class="cc-ui-kpi-label">Standard</div>
+                <div class="cc-ui-kpi-val" style="color:#34d399">USDM v3</div>
+              </div>
+            </div>
+            <div class="cc-ui-curve-box" style="display:flex;flex-direction:column;gap:8px;padding:14px">
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#CBD5E1">
+                <span><strong>🧬 USDM Graph:</strong> Estimands, Arms &amp; SoA</span>
+                <span style="color:#7FE7D0;font-weight:700">✓ Digitized</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#CBD5E1">
+                <span><strong>📘 IB Safety:</strong> RSI, ICF Risks &amp; CYP DDI</span>
+                <span style="color:#7FE7D0;font-weight:700">✓ Extracted</span>
+              </div>
+              <div style="display:flex;justify-content:space-between;font-size:11.5px;color:#CBD5E1">
+                <span><strong>🔌 Feeds:</strong> Activate, eCRF, SAP &amp; CT.gov</span>
+                <span style="color:#5BB8F5;font-weight:700">→ 1-Click</span>
+              </div>
+            </div>
+          </div>
         </div>
-        <div style="font-size:14px;color:#CBD5E1">
-          Use either tool standalone—or pass your locked <strong>Canonical Study Blueprint</strong> from <strong>Podium Protocol</strong> directly into <strong>Podium Activate</strong> with zero re-entry.
-        </div>
-      </div>
+      </article>
 
       <!-- TOOL 02: PODIUM ACTIVATE -->
       <article class="cc-product-showcase reveal" id="podium-activate">
@@ -326,6 +373,10 @@
           <div class="cc-field">
             <label>Application</label>
             <div class="cc-type-toggle">
+              <label class="cc-type-option">
+                <input type="radio" name="signin_app" value="source" />
+                <span class="cc-type-pill">🗄️ Podium Source</span>
+              </label>
               <label class="cc-type-option">
                 <input type="radio" name="signin_app" value="activate" checked />
                 <span class="cc-type-pill">🚀 Podium Activate</span>

@@ -5,6 +5,7 @@
 (function () {
   // Single source of truth for live Cadence Clinical Suite app URLs.
   const CADENCE_ADMIN_URL = 'https://cadenceclinical-admin.netlify.app';
+  const PODIUM_SOURCE_URL = 'https://podium-source.netlify.app';
   const PODIUM_ACTIVATE_URL = 'https://sitepulse-ssu.netlify.app';
   const PODIUM_PROTOCOL_URL = 'https://podium-protocol.netlify.app';
 
@@ -62,7 +63,7 @@
   function openSignInModal(targetApp) {
     if (!modalBackdrop) return;
     if (navLinks) navLinks.classList.remove('open');
-    if (targetApp === 'protocol' || targetApp === 'activate') {
+    if (targetApp === 'source' || targetApp === 'protocol' || targetApp === 'activate' || targetApp === 'admin') {
       const r = signInForm?.querySelector(`input[name="signin_app"][value="${targetApp}"]`);
       if (r) r.checked = true;
     }
@@ -167,8 +168,12 @@
       if (signInErrorBox) signInErrorBox.style.display = 'none';
 
       const selectedApp = signInForm.querySelector('input[name="signin_app"]:checked')?.value || 'activate';
-      const targetBaseUrl = selectedApp === 'protocol' ? PODIUM_PROTOCOL_URL : (selectedApp === 'admin' ? CADENCE_ADMIN_URL : PODIUM_ACTIVATE_URL);
-      const targetName = selectedApp === 'protocol' ? 'Podium Protocol' : (selectedApp === 'admin' ? 'Cadence Admin' : 'Podium Activate');
+      const targetBaseUrl = selectedApp === 'source'
+        ? PODIUM_SOURCE_URL
+        : (selectedApp === 'protocol' ? PODIUM_PROTOCOL_URL : (selectedApp === 'admin' ? CADENCE_ADMIN_URL : PODIUM_ACTIVATE_URL));
+      const targetName = selectedApp === 'source'
+        ? 'Podium Source'
+        : (selectedApp === 'protocol' ? 'Podium Protocol' : (selectedApp === 'admin' ? 'Cadence Admin' : 'Podium Activate'));
 
       try {
         // 1. Try Unified Cadence Admin Single Sign-On Hub first!
