@@ -4,6 +4,7 @@
 
 (function () {
   // Single source of truth for live Cadence Clinical Suite app URLs.
+  const CADENCE_ADMIN_URL = 'https://cadence-admin.netlify.app';
   const PODIUM_ACTIVATE_URL = 'https://sitepulse-ssu.netlify.app';
   const PODIUM_PROTOCOL_URL = 'https://podium-protocol.netlify.app';
 
@@ -166,10 +167,45 @@
       if (signInErrorBox) signInErrorBox.style.display = 'none';
 
       const selectedApp = signInForm.querySelector('input[name="signin_app"]:checked')?.value || 'activate';
-      const targetBaseUrl = selectedApp === 'protocol' ? PODIUM_PROTOCOL_URL : PODIUM_ACTIVATE_URL;
-      const targetName = selectedApp === 'protocol' ? 'Podium Protocol' : 'Podium Activate';
+      const targetBaseUrl = selectedApp === 'protocol' ? PODIUM_PROTOCOL_URL : (selectedApp === 'admin' ? CADENCE_ADMIN_URL : PODIUM_ACTIVATE_URL);
+      const targetName = selectedApp === 'protocol' ? 'Podium Protocol' : (selectedApp === 'admin' ? 'Cadence Admin' : 'Podium Activate');
 
       try {
+        // 1. Try Unified Cadence Admin Single Sign-On Hub first!
+        let ssoResolved = false;
+        try {
+          const ssoResp = await fetch(`${CADENCE_ADMIN_URL}/api/auth/login`, {
+            method: 'POST',
+            credentials: 'include',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email, password })
+          });
+          if (ssoResp.ok) {
+            const ssoData = await ssoResp.json();
+            ssoResolved = true;
+            if (selectedApp === 'admin') {
+              if (!ssoData.isAdmin) throw new Error('Super-Admin privileges are required to access Cadence Admin.');
+              if (submitBtn) submitBtn.textContent = 'Opening Cadence Admin...';
+              window.location.href = CADENCE_ADMIN_URL;
+              return;
+            }
+            const launchLink = ssoData.launchUrls && ssoData.launchUrls[selectedApp];
+            if (!launchLink) {
+              throw new Error(`${targetName} is not enabled on your account yet. Request module access below.`);
+            }
+            if (submitBtn) submitBtn.textContent = `Launching ${targetName}...`;
+            window.location.href = launchLink;
+            return;
+          } else if (selectedApp === 'admin') {
+            const errJson = await ssoResp.json().catch(() => ({}));
+            throw new Error(errJson.error || 'Invalid Super-Admin email or password.');
+          }
+        } catch (ssoErr) {
+          if (selectedApp === 'admin' || ssoResolved) throw ssoErr;
+          // If Cadence Admin is not yet deployed or user only exists in standalone app DB, fall back cleanly below!
+        }
+
+        // 2. Fallback direct app handoff
         const resp = await fetch(`${targetBaseUrl}/api/auth/login`, {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
@@ -180,7 +216,6 @@
           throw new Error(data.error || `We could not find an active ${targetName} account with those credentials.`);
         }
 
-        // Redirect cleanly with single-use 90s handoff token
         if (submitBtn) submitBtn.textContent = `Launching ${targetName}...`;
         window.location.href = `${targetBaseUrl}/?handoff=${encodeURIComponent(data.handoffToken)}`;
       } catch (err) {
@@ -208,8 +243,43 @@
       }
 
       try {
+        const formData = new FormData(accessForm);
+        const reqType = String(formData.get('request_type') || 'Platform Credentials');
+        const payload = {
+          email: String(formData.get('email') || '').trim(),
+          name: String(formData.get('name') || '').trim(),
+          organization: String(formData.get('organization') || '').trim(),
+          role: String(formData.get('role') || '').trim(),
+          product: String(formData.get('product') || 'Podium Activate'),
+          request_type: reqType,
+          message: String(formData.get('message') || '').trim()
+        };
+
+        // Route live into Cadence Admin (Access Requests Queue or User Questions Inbox)
+        try {
+          if (reqType === 'General Question') {
+            await fetch(`${CADENCE_ADMIN_URL}/api/public/message`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                email: payload.email,
+                name: payload.name,
+                organization: payload.organization,
+                sourceApp: 'CadenceClinical.com',
+                subject: `Website Question (${payload.organization || payload.name})`,
+                body: payload.message || 'Requested follow-up from CadenceClinical.com'
+              })
+            });
+          } else {
+            await fetch(`${CADENCE_ADMIN_URL}/api/public/access-request`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify(payload)
+            });
+          }
+        } catch (intakeErr) { /* backup via Netlify Forms below */ }
+
         if (window.location.protocol !== 'file:') {
-          const formData = new FormData(accessForm);
           if (!formData.get('form-name')) {
             formData.set('form-name', accessForm.getAttribute('name') || 'access-request');
           }
