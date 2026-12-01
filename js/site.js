@@ -7,6 +7,7 @@
   const CADENCE_ADMIN_URL = 'https://cadenceclinical-admin.netlify.app';
   const PODIUM_SOURCE_URL = 'https://podium-source.netlify.app';
   const PODIUM_COMPLIANCE_URL = 'https://podium-compliance.netlify.app';
+  const PODIUM_PLANS_URL = 'https://podium-plans.netlify.app';
   const PODIUM_ACTIVATE_URL = 'https://sitepulse-ssu.netlify.app';
   const PODIUM_PROTOCOL_URL = 'https://podium-protocol.netlify.app';
 
@@ -64,7 +65,7 @@
   function openSignInModal(targetApp) {
     if (!modalBackdrop) return;
     if (navLinks) navLinks.classList.remove('open');
-    if (targetApp === 'source' || targetApp === 'compliance' || targetApp === 'protocol' || targetApp === 'activate' || targetApp === 'admin') {
+    if (targetApp === 'source' || targetApp === 'compliance' || targetApp === 'manuals' || targetApp === 'protocol' || targetApp === 'activate' || targetApp === 'admin') {
       const r = signInForm?.querySelector(`input[name="signin_app"][value="${targetApp}"]`);
       if (r) r.checked = true;
     }
@@ -173,12 +174,16 @@
         ? PODIUM_SOURCE_URL
         : (selectedApp === 'compliance'
           ? PODIUM_COMPLIANCE_URL
-          : (selectedApp === 'protocol' ? PODIUM_PROTOCOL_URL : (selectedApp === 'admin' ? CADENCE_ADMIN_URL : PODIUM_ACTIVATE_URL)));
+          : (selectedApp === 'manuals'
+            ? PODIUM_PLANS_URL
+            : (selectedApp === 'protocol' ? PODIUM_PROTOCOL_URL : (selectedApp === 'admin' ? CADENCE_ADMIN_URL : PODIUM_ACTIVATE_URL))));
       const targetName = selectedApp === 'source'
         ? 'Podium Source'
         : (selectedApp === 'compliance'
           ? 'Podium Compliance'
-          : (selectedApp === 'protocol' ? 'Podium Protocol' : (selectedApp === 'admin' ? 'Cadence Admin' : 'Podium Activate')));
+          : (selectedApp === 'manuals'
+            ? 'Podium Plans & Manuals'
+            : (selectedApp === 'protocol' ? 'Podium Protocol' : (selectedApp === 'admin' ? 'Cadence Admin' : 'Podium Activate'))));
 
       try {
         // 1. Try Unified Cadence Admin Single Sign-On Hub first!
