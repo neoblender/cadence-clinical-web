@@ -11,6 +11,21 @@
   const PODIUM_SELECT_URL = 'https://podium-select.netlify.app';
   const PODIUM_ACTIVATE_URL = 'https://sitepulse-ssu.netlify.app';
   const PODIUM_PROTOCOL_URL = 'https://podium-protocol.netlify.app';
+  const LS_HUB_TOKEN = 'cadence_suite_hub_token_v1';
+
+  // If user already has an active Hub session, surface "Podium Home →" in top nav!
+  try {
+    if (localStorage.getItem(LS_HUB_TOKEN)) {
+      document.querySelectorAll('.cc-nav-actions [data-open-signin]').forEach((btn) => {
+        btn.textContent = '⊞ Podium Home →';
+        btn.addEventListener('click', (ev) => {
+          ev.preventDefault();
+          ev.stopImmediatePropagation();
+          window.location.href = 'workspace.html';
+        }, true);
+      });
+    }
+  } catch (_e) { /* ignore */ }
 
   // Mobile nav drawer toggle
   const menuBtn = document.getElementById('ccMobileMenuBtn');
@@ -66,9 +81,12 @@
   function openSignInModal(targetApp) {
     if (!modalBackdrop) return;
     if (navLinks) navLinks.classList.remove('open');
-    if (targetApp === 'source' || targetApp === 'compliance' || targetApp === 'manuals' || targetApp === 'select' || targetApp === 'protocol' || targetApp === 'activate' || targetApp === 'admin') {
+    if (targetApp === 'home' || targetApp === 'source' || targetApp === 'compliance' || targetApp === 'manuals' || targetApp === 'select' || targetApp === 'protocol' || targetApp === 'activate' || targetApp === 'admin') {
       const r = signInForm?.querySelector(`input[name="signin_app"][value="${targetApp}"]`);
       if (r) r.checked = true;
+    } else {
+      const rHome = signInForm?.querySelector('input[name="signin_app"][value="home"]');
+      if (rHome) rHome.checked = true;
     }
     if (signInPanel) signInPanel.style.display = 'block';
     if (accessPanel) accessPanel.style.display = 'none';
@@ -170,7 +188,7 @@
       }
       if (signInErrorBox) signInErrorBox.style.display = 'none';
 
-      const selectedApp = signInForm.querySelector('input[name="signin_app"]:checked')?.value || 'activate';
+      const selectedApp = signInForm.querySelector('input[name="signin_app"]:checked')?.value || 'home';
       const targetBaseUrl = selectedApp === 'source'
         ? PODIUM_SOURCE_URL
         : (selectedApp === 'compliance'
@@ -202,6 +220,14 @@
           if (ssoResp.ok) {
             const ssoData = await ssoResp.json();
             ssoResolved = true;
+            if (ssoData.hubToken) {
+              try { localStorage.setItem(LS_HUB_TOKEN, ssoData.hubToken); } catch (_e) { /* ignore */ }
+            }
+            if (selectedApp === 'home') {
+              if (submitBtn) submitBtn.textContent = 'Opening Podium Home...';
+              window.location.href = 'workspace.html';
+              return;
+            }
             if (selectedApp === 'admin') {
               if (!ssoData.isAdmin) throw new Error('Super-Admin privileges are required to access Cadence Admin.');
               if (submitBtn) submitBtn.textContent = 'Opening Cadence Admin...';
@@ -220,7 +246,7 @@
             throw new Error(errJson.error || 'Invalid Super-Admin email or password.');
           }
         } catch (ssoErr) {
-          if (selectedApp === 'admin' || ssoResolved) throw ssoErr;
+          if (selectedApp === 'admin' || selectedApp === 'home' || ssoResolved) throw ssoErr;
           // If Cadence Admin is not yet deployed or user only exists in standalone app DB, fall back cleanly below!
         }
 

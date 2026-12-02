@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Podium Home — Your Clinical Suite Workspace | Cadence Clinical</title>
+  <meta name="description" content="Authenticated Cadence Clinical Podium Home: toggle seamlessly across your enabled Podium modules or request access to additional capabilities." />
+  <link rel="icon" type="image/svg+xml" href="assets/cadence-icon-small-dark.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=4" />
+  <style>
+    .ws-shell {
+      min-height: 100vh;
+      padding: 108px 24px 72px;
+      background:
+        radial-gradient(circle at 15% 12%, rgba(91, 184, 245, 0.11), transparent 42%),
+        radial-gradient(circle at 85% 18%, rgba(127, 231, 208, 0.10), transparent 42%),
+        var(--bg-deep);
+    }
+    .ws-container {
+      max-width: 1180px;
+      margin: 0 auto;
+    }
+    .ws-hero-card {
+      background: linear-gradient(135deg, rgba(15, 27, 45, 0.88), rgba(11, 20, 36, 0.92));
+      border: 1px solid var(--border-mint);
+      border-radius: 22px;
+      padding: 28px 32px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+    }
+    .ws-org-kicker {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mint);
+      margin-bottom: 6px;
+    }
+    .ws-welcome-title {
+      margin: 0;
+      font-size: clamp(24px, 3.2vw, 32px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+    .ws-studies-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .ws-study-pill {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: rgba(91, 184, 245, 0.13);
+      border: 1px solid rgba(91, 184, 245, 0.3);
+      color: #dbeafe;
+    }
+    .ws-admin-banner {
+      background: linear-gradient(90deg, rgba(31, 169, 140, 0.18), rgba(79, 125, 249, 0.18));
+      border: 1px solid rgba(127, 231, 208, 0.35);
+      border-radius: 16px;
+      padding: 16px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 26px;
+    }
+    .ws-section-head {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin: 8px 0 16px;
+    }
+    .ws-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+      gap: 18px;
+    }
+    .ws-mod-card {
+      background: rgba(15, 27, 45, 0.78);
+      border: 1px solid rgba(127, 231, 208, 0.32);
+      border-radius: 18px;
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+      position: relative;
+    }
+    .ws-mod-card.enabled:hover {
+      transform: translateY(-3px);
+      border-color: var(--mint);
+      box-shadow: 0 18px 42px rgba(31, 169, 140, 0.18);
+    }
+    .ws-mod-card.locked {
+      background: rgba(11, 20, 34, 0.52);
+      border: 1px dashed rgba(148, 163, 184, 0.22);
+    }
+    .ws-mod-card.locked .ws-mod-body {
+      opacity: 0.52;
+      filter: grayscale(0.65);
+    }
+    .ws-mod-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .ws-step-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--sky);
+    }
+    .ws-status-live {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(31, 169, 140, 0.2);
+      border: 1px solid rgba(127, 231, 208, 0.4);
+      color: var(--mint);
+    }
+    .ws-status-locked {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12);
+      border: 1px solid rgba(148, 163, 184, 0.24);
+      color: #94a3b8;
+    }
+    .ws-mod-title {
+      margin: 0 0 6px;
+      font-size: 20px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .ws-mod-tagline {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--mint);
+      margin: 0 0 8px;
+    }
+    .ws-mod-desc {
+      margin: 0;
+      font-size: 13.5px;
+      color: var(--text-secondary);
+      line-height: 1.55;
+    }
+    .ws-login-wrap {
+      max-width: 460px;
+      margin: 48px auto;
+      background: rgba(15, 27, 45, 0.88);
+      border: 1px solid var(--border-subtle);
+      border-radius: 22px;
+      padding: 32px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .ws-toast {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 200;
+      background: #0F1B2D;
+      border: 1px solid var(--mint);
+      color: #ffffff;
+      padding: 12px 18px;
+      border-radius: 12px;
+      font-size: 13.5px;
+      font-weight: 600;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+    }
+  </style>
+</head>
+<body>
+  <!-- Top Navigation -->
+  <header class="cc-nav scrolled">
+    <div class="cc-nav-inner">
+      <a href="workspace.html" class="cc-brand-link" aria-label="Podium Home">
+        <img src="assets/cadence-logo-dark.svg" alt="Cadence Clinical" class="cc-brand-logo" />
+      </a>
+
+      <nav class="cc-nav-links" style="display:flex;align-items:center;gap:18px;">
+        <a href="index.html" class="cc-nav-link">Public Website</a>
+        <a href="platform.html" class="cc-nav-link">Module Guide</a>
+        <div id="wsNavUserActions" class="cc-nav-actions"></div>
+      </nav>
+    </div>
+  </header>
+
+  <main class="ws-shell">
+    <div class="ws-container" id="wsMainRoot">
+      <div style="text-align:center;padding:80px 20px;color:var(--text-muted);">
+        Loading your Podium Home workspace...
+      </div>
+    </div>
+  </main>
+
+  <!-- Request Module Upgrade Modal -->
+  <div class="cc-modal-backdrop" id="upgradeModalBackdrop" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="cc-modal">
+      <div class="cc-modal-head">
+        <div>
+          <div class="cc-section-kicker" style="margin-bottom:4px">Module Entitlement Request</div>
+          <h3 id="upgradeModalTitle" style="margin:0;font-size:21px;font-weight:800;color:#ffffff">Request Module Access</h3>
+        </div>
+        <button type="button" class="cc-modal-close" id="upgradeCloseBtn" aria-label="Close">✕</button>
+      </div>
+      <p class="cc-modal-sub" id="upgradeModalSub">
+        Submit a 1-click request to enable this module on your Cadence Clinical workspace.
+      </p>
+      <form id="upgradeForm" class="cc-form">
+        <input type="hidden" id="upgModuleName" />
+        <div class="cc-form-row">
+          <div class="cc-field">
+            <label>Your Name</label>
+            <input type="text" id="upgName" required />
+          </div>
+          <div class="cc-field">
+            <label>Work Email</label>
+            <input type="email" id="upgEmail" required />
+          </div>
+        </div>
+        <div class="cc-field">
+          <label>Organization</label>
+          <input type="text" id="upgOrg" required />
+        </div>
+        <div class="cc-field">
+          <label>Study or Context (Optional)</label>
+          <textarea id="upgNotes" rows="2" placeholder="e.g., Please enable for our upcoming Phase II/III study team..."></textarea>
+        </div>
+        <button type="submit" id="upgSubmitBtn" class="cc-btn cc-btn-mint" style="width:100%;padding:13px;">
+          Send Module Access Request →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <div id="wsToastHost"></div>
+
+  <script src="js/workspace.js?v=1"></script>
+</body>
+</html>

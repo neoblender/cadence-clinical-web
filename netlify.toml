@@ -11,6 +11,16 @@
   to = "/platform.html"
   status = 200
 
+[[redirects]]
+  from = "/workspace"
+  to = "/workspace.html"
+  status = 200
+
+[[redirects]]
+  from = "/home"
+  to = "/workspace.html"
+  status = 200
+
 [[headers]]
   for = "/*"
   [headers.values]
