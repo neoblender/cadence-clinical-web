@@ -10,7 +10,7 @@
   const PODIUM_PLANS_URL = 'https://podium-plans.netlify.app';
   const PODIUM_SELECT_URL = 'https://podium-select.netlify.app';
   const PODIUM_ACTIVATE_URL = 'https://sitepulse-ssu.netlify.app';
-  const LAUNCH_TMF_URL = 'https://launch-tmf.netlify.app';
+  const PODIUM_TMF_URL = 'https://podium-tmf.netlify.app';
   const PODIUM_PROTOCOL_URL = 'https://podium-protocol.netlify.app';
   const LS_HUB_TOKEN = 'cadence_suite_hub_token_v1';
 
@@ -199,7 +199,7 @@
             : (selectedApp === 'select'
               ? PODIUM_SELECT_URL
               : (selectedApp === 'tmf'
-                ? LAUNCH_TMF_URL
+                ? PODIUM_TMF_URL
                 : (selectedApp === 'protocol' ? PODIUM_PROTOCOL_URL : (selectedApp === 'admin' ? CADENCE_ADMIN_URL : PODIUM_ACTIVATE_URL))))));
       const targetName = selectedApp === 'source'
         ? 'Podium Source'
@@ -210,7 +210,7 @@
             : (selectedApp === 'select'
               ? 'Podium Select'
               : (selectedApp === 'tmf'
-                ? 'Launch TMF'
+                ? 'Podium TMF'
                 : (selectedApp === 'protocol' ? 'Podium Protocol' : (selectedApp === 'admin' ? 'Cadence Admin' : 'Podium Activate'))))));
 
       try {

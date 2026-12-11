@@ -73,10 +73,10 @@
       key: "tmf",
       step: "07 · Inspection-Ready eTMF",
       icon: "🗂️",
-      name: "Launch TMF",
+      name: "Podium TMF",
       tagline: "ALCOA+ QC, Holding Pen, DOA/1572 Cross-Check & 21 CFR Part 11 Filing",
       desc: "Run automated ALCOA+ & custom study quality checks, quarantine exceptions in a Remediation Holding Pen, cross-check DOA ↔ 1572 ↔ CVs ↔ Medical Licenses with Claude Opus 5.5, and Part 11 file into a customizable 11-zone DIA TOC.",
-      fallbackUrl: "https://launch-tmf.netlify.app",
+      fallbackUrl: "https://podium-tmf.netlify.app",
       localUrl: "http://localhost:8102",
     },
   ];
