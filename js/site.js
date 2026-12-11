@@ -10,6 +10,7 @@
   const PODIUM_PLANS_URL = 'https://podium-plans.netlify.app';
   const PODIUM_SELECT_URL = 'https://podium-select.netlify.app';
   const PODIUM_ACTIVATE_URL = 'https://sitepulse-ssu.netlify.app';
+  const LAUNCH_TMF_URL = 'https://launch-tmf.netlify.app';
   const PODIUM_PROTOCOL_URL = 'https://podium-protocol.netlify.app';
   const LS_HUB_TOKEN = 'cadence_suite_hub_token_v1';
 
@@ -81,7 +82,7 @@
   function openSignInModal(targetApp) {
     if (!modalBackdrop) return;
     if (navLinks) navLinks.classList.remove('open');
-    if (targetApp === 'home' || targetApp === 'source' || targetApp === 'compliance' || targetApp === 'manuals' || targetApp === 'select' || targetApp === 'protocol' || targetApp === 'activate' || targetApp === 'admin') {
+    if (targetApp === 'home' || targetApp === 'source' || targetApp === 'compliance' || targetApp === 'manuals' || targetApp === 'select' || targetApp === 'protocol' || targetApp === 'activate' || targetApp === 'tmf' || targetApp === 'admin') {
       const r = signInForm?.querySelector(`input[name="signin_app"][value="${targetApp}"]`);
       if (r) r.checked = true;
     } else {
@@ -197,7 +198,9 @@
             ? PODIUM_PLANS_URL
             : (selectedApp === 'select'
               ? PODIUM_SELECT_URL
-              : (selectedApp === 'protocol' ? PODIUM_PROTOCOL_URL : (selectedApp === 'admin' ? CADENCE_ADMIN_URL : PODIUM_ACTIVATE_URL)))));
+              : (selectedApp === 'tmf'
+                ? LAUNCH_TMF_URL
+                : (selectedApp === 'protocol' ? PODIUM_PROTOCOL_URL : (selectedApp === 'admin' ? CADENCE_ADMIN_URL : PODIUM_ACTIVATE_URL))))));
       const targetName = selectedApp === 'source'
         ? 'Podium Source'
         : (selectedApp === 'compliance'
@@ -206,7 +209,9 @@
             ? 'Podium Plans & Manuals'
             : (selectedApp === 'select'
               ? 'Podium Select'
-              : (selectedApp === 'protocol' ? 'Podium Protocol' : (selectedApp === 'admin' ? 'Cadence Admin' : 'Podium Activate')))));
+              : (selectedApp === 'tmf'
+                ? 'Launch TMF'
+                : (selectedApp === 'protocol' ? 'Podium Protocol' : (selectedApp === 'admin' ? 'Cadence Admin' : 'Podium Activate'))))));
 
       try {
         // 1. Try Unified Cadence Admin Single Sign-On Hub first!
